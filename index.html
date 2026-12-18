@@ -1,1 +1,494 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neveah's Space ♡</title>
+
+<style>
+:root {
+  --pink: #ff5db1;
+  --hot: #ff2d9b;
+  --plum: #32152f;
+  --paper: #fff4fb;
+  --line: #e8b7d7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #211522;
+  font-family: Verdana, Arial, sans-serif;
+  background-color: #f7d9ed;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    linear-gradient(135deg,#f8d5ee,#d9c4f2);
+  background-size: 18px 18px, cover;
+}
+
+a { color: #b51c7b; text-decoration: none; }
+
+header {
+  background: linear-gradient(90deg,#260e28,#5a1748,#260e28);
+  color: white;
+  padding: 17px;
+  border-bottom: 4px solid #ff8bd0;
+}
+
+.top {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  text-shadow: 2px 2px #ff4fae;
+}
+
+nav { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; }
+nav a { color:#ffd5ed; }
+
+.wrap { max-width:1100px; margin:18px auto; padding:0 12px; }
+
+.banner {
+  background:#fff8fd;
+  border:2px solid #d98bbf;
+  padding:12px;
+  text-align:center;
+  box-shadow:4px 4px #b65a99;
+  margin-bottom:15px;
+}
+
+.banner b { color:#d3248b; }
+
+.columns {
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr) 245px;
+  gap:14px;
+  align-items:start;
+}
+
+.box {
+  background:#fff8fd;
+  border:2px solid #d88abb;
+  box-shadow:4px 4px 0 #b65a99;
+  margin-bottom:14px;
+}
+
+.box h2 {
+  margin:0;
+  background:linear-gradient(90deg,#421638,#a62d7b);
+  color:white;
+  font-size:14px;
+  padding:8px 10px;
+}
+
+.inner { padding:11px; }
+.profile { text-align:center; }
+
+.avatar {
+  width:110px;
+  height:110px;
+  border:4px double #ff69b4;
+  background:linear-gradient(135deg,#ffb5de,#b98be7);
+  margin:4px auto 9px;
+  display:grid;
+  place-items:center;
+  font-size:46px;
+}
+
+.profile h3 { color:#b51c7b; font-size:19px; }
+
+.mood {
+  display:inline-block;
+  background:#ffe0f2;
+  border:1px dashed #d54a9c;
+  padding:5px 9px;
+  margin:6px;
+}
+
+.mini { font-size:12px; line-height:1.6; }
+
+.pill {
+  display:inline-block;
+  background:#f9d6ed;
+  border:1px solid #e6a4ce;
+  border-radius:12px;
+  padding:3px 7px;
+  font-size:11px;
+  margin:2px;
+}
+
+.top8 {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:5px;
+  text-align:center;
+  font-size:10px;
+}
+
+.friend { background:#f6d9ee; border:1px solid #dfa5cc; padding:6px 2px; }
+.friend span { display:block; font-size:20px; }
+
+.post { padding:12px; border-bottom:1px dashed #dda4c8; }
+.post h3 { margin:0 0 8px; color:#b51c7b; font-size:16px; }
+.post p { line-height:1.55; }
+.stamp { font-size:10px; color:#8d6382; margin-bottom:7px; }
+
+.note {
+  background:#ffe7f5;
+  border-left:4px solid #ff5db1;
+  padding:9px;
+  margin:8px 0;
+}
+
+ul { padding-left:18px; line-height:1.55; }
+
+.schedule { width:100%; border-collapse:collapse; }
+.schedule td {
+  padding:5px 3px;
+  border-bottom:1px dotted #e3b0d0;
+  font-size:11px;
+  vertical-align:top;
+}
+
+input, textarea, select {
+  width:100%;
+  padding:8px;
+  border:1px solid #dba0c8;
+  background:white;
+  font:12px Verdana;
+  margin:4px 0;
+}
+
+button {
+  background:#b92580;
+  color:white;
+  border:1px solid #72154d;
+  padding:8px 11px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover { background:#e53b9e; }
+
+.small { font-size:11px; color:#78566f; }
+
+.calendar {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:3px;
+  text-align:center;
+  font-size:10px;
+}
+
+.calendar div {
+  padding:5px 1px;
+  background:#f9e2f2;
+  border:1px solid #edc4df;
+}
+
+.calendar .day { background:#c83b91; color:white; }
+
+.statusbar {
+  background:#2e142b;
+  color:#ffc8e8;
+  padding:9px;
+  text-align:center;
+  font-size:11px;
+  margin-top:18px;
+}
+
+@media(max-width:850px) {
+  .columns { grid-template-columns:1fr; }
+  .left,.right {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;
+  }
+  .box { margin-bottom:0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">NEVEAH'S SPACE ♡ <small>SPRING '27</small></div>
+    <nav>
+      <a href="#profile">MY PROFILE</a>
+      <a href="#blog">BLOG</a>
+      <a href="#school">SCHOOL</a>
+      <a href="#planner">PLANNER</a>
+      <a href="#links">LINKS</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="banner">
+  ✧ ☆ ♡ ✧ ☆ ♡ ✧<br>
+  <b>WELCOME TO MY LITTLE CORNER OF THE INTERNET</b><br>
+  college era • becoming her • cyber girl in progress<br>
+  <span class="small">best viewed with glitter, a cute playlist & ambition ✨</span>
+</div>
+
+<div class="columns">
+
+<!-- LEFT SIDEBAR -->
+<aside class="left">
+
+<section class="box" id="profile">
+<h2>♡ MY PROFILE</h2>
+<div class="inner profile">
+  <div class="avatar">🎀</div>
+  <h3>Neveah</h3>
+  <div class="mood">current mood: focused ✦</div>
+  <p class="mini">
+    Computer science student<br>
+    Future cybersecurity girl<br>
+    Making my own little universe
+  </p>
+  <span class="pill">pink & black</span>
+  <span class="pill">HBCU life</span>
+  <span class="pill">Y2K</span>
+  <span class="pill">coding</span>
+  <span class="pill">soft life</span>
+  <hr>
+  <p class="mini">
+    <b>ABOUT ME</b><br>
+    Working on my goals, my grades, my future
+    and becoming the version of me I always pictured. ♡
+  </p>
+  <p class="mini">♫ profile song: your favorite track goes here</p>
+</div>
+</section>
+
+<section class="box">
+<h2>✧ MY TOP 8 ✧</h2>
+<div class="inner top8">
+  <div class="friend"><span>💗</span>Bestie 1</div>
+  <div class="friend"><span>🦋</span>Bestie 2</div>
+  <div class="friend"><span>⭐</span>Bestie 3</div>
+  <div class="friend"><span>🎧</span>Bestie 4</div>
+  <div class="friend"><span>🌷</span>Bestie 5</div>
+  <div class="friend"><span>🖤</span>Bestie 6</div>
+  <div class="friend"><span>✨</span>Bestie 7</div>
+  <div class="friend"><span>🍓</span>Bestie 8</div>
+</div>
+</section>
+
+<section class="box">
+<h2>♡ QUICK LINKS</h2>
+<div class="inner mini" id="links">
+  ✦ <a href="#planner">Assignment planner</a><br>
+  ✦ <a href="#school">My class schedule</a><br>
+  ✦ <a href="#opportunities">Internships & scholarships</a><br>
+  ✦ <a href="#blog">My semester blog</a>
+</div>
+</section>
+
+</aside>
+
+<!-- CENTER FEED -->
+<main>
+
+<section class="box" id="blog">
+<h2>✦ THE BLOG / LIFE FEED ✦</h2>
+
+<div class="post">
+  <div class="stamp">DEC 18, 2026 • SEMESTER LOADING...</div>
+  <h3>♡ New semester, new me</h3>
+  <p>
+    Welcome to my Spring 2027 college space.
+    This is where I'm keeping my classes, deadlines,
+    goals, opportunities, and little updates all together.
+  </p>
+  <div class="note">
+    ✨ Current mission: stay organized, protect my peace,
+    keep my grades up, and build my cybersecurity future.
+  </div>
+  <span class="pill">#college</span>
+  <span class="pill">#becomingher</span>
+  <span class="pill">#spring27</span>
+</div>
+
+<div class="post">
+  <div class="stamp">MY LITTLE REMINDER • PINNED</div>
+  <h3>Don't forget who you're doing it for</h3>
+  <p>Discipline. Consistency. Independence. Success.</p>
+</div>
+
+<div class="post">
+  <div class="stamp">SEMESTER UPDATES</div>
+  <h3>My little corner of the internet</h3>
+  <p>
+    Use this feed for weekly check-ins, diary notes,
+    assignment wins, campus moments, and goals.
+  </p>
+</div>
+</section>
+
+<section class="box" id="planner">
+<h2>♡ ASSIGNMENTS & DEADLINES</h2>
+<div class="inner">
+  <p class="mini">Add assignments or due dates below.</p>
+  <input id="task" placeholder="Assignment / task name">
+  <input id="due" type="date">
+  <select id="course">
+    <option>Choose class</option>
+    <option>ENGL 2142</option>
+    <option>CSCI 1302</option>
+    <option>HIST 1002</option>
+    <option>MATH 2411</option>
+    <option>COMM 1000</option>
+    <option>BIOL 1110K</option>
+    <option>Other</option>
+  </select>
+  <button onclick="addTask()">＋ ADD TO MY PLANNER</button>
+  <ul id="tasks"></ul>
+  <p class="small">Saved in this browser on this device.</p>
+</div>
+</section>
+
+<section class="box" id="opportunities">
+<h2>✧ OPPORTUNITY BOARD</h2>
+<div class="inner">
+  <p><b>Cybersecurity internships / scholarships</b></p>
+  <p class="mini">
+    Track program names, eligibility, links, and deadlines.
+  </p>
+  <textarea rows="4" id="opps" placeholder="Opportunity • deadline • link • notes"></textarea>
+  <button onclick="saveOpps()">♡ SAVE MY NOTES</button>
+  <span id="saved" class="small"></span>
+</div>
+</section>
+
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="right">
+
+<section class="box" id="school">
+<h2>📚 MY SPRING CLASSES</h2>
+<div class="inner">
+<table class="schedule">
+<tr><td><b>ENGL 2142</b></td><td>M/W/F<br>10:00–10:50<br>FAC 211</td></tr>
+<tr><td><b>CSCI 1302</b></td><td>M/W/F<br>1:00–2:15<br>BCBB 133</td></tr>
+<tr><td><b>HIST 1002</b></td><td>T/Th<br>9:00–9:50<br>FAC 109</td></tr>
+<tr><td><b>MATH 2411</b></td><td>T/Th<br>11:00–12:15<br>BCBB 141</td></tr>
+<tr><td><b>COMM 1000</b></td><td>Online<br>Asynchronous</td></tr>
+<tr><td><b>BIOL 1110K</b></td><td>Online<br>Asynchronous</td></tr>
+</table>
+<p class="small">18 credits • verify details with your official schedule</p>
+</div>
+</section>
+
+<section class="box">
+<h2>✦ MINI CALENDAR ✦</h2>
+<div class="inner">
+<p class="mini">January 2027</p>
+<div class="calendar">
+  <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+  <div></div><div></div><div></div><div></div><div>1</div><div>2</div><div>3</div>
+  <div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
+  <div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div>
+  <div>18</div><div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div>
+  <div>25</div><div>26</div><div>27</div><div>28</div><div>29</div><div>30</div><div>31</div>
+</div>
+</div>
+</section>
+
+<section class="box">
+<h2>♡ STUDY STATUS</h2>
+<div class="inner mini">
+  Mood: motivated<br>
+  Study status: getting organized<br>
+  Current goal: make a strong semester
+  <div class="note">You got this, girl. One deadline at a time. ✨</div>
+</div>
+</section>
+
+<section class="box">
+<h2>✧ SYLLABUS NOTES</h2>
+<div class="inner">
+  <textarea id="syllabus" rows="4" placeholder="Paste key syllabus info, dates, grading notes..."></textarea>
+  <button onclick="saveSyllabus()">SAVE NOTES</button>
+  <p class="small">Don't paste private information into a public website.</p>
+</div>
+</section>
+
+</aside>
+</div>
+
+<div class="statusbar">
+♡ Neveah's Space • made with love, glitter & goals • Spring 2027 ♡
+</div>
+</div>
+
+<script>
+function addTask() {
+  let task = document.getElementById("task").value;
+  let due = document.getElementById("due").value;
+  let course = document.getElementById("course").value;
+
+  if (!task) return;
+
+  let items = JSON.parse(localStorage.getItem("ns_tasks") || "[]");
+  items.push({task, due, course});
+  localStorage.setItem("ns_tasks", JSON.stringify(items));
+
+  document.getElementById("task").value = "";
+  renderTasks();
+}
+
+function renderTasks() {
+  let items = JSON.parse(localStorage.getItem("ns_tasks") || "[]");
+
+  document.getElementById("tasks").innerHTML =
+    items.map((item, index) =>
+      `<li>${item.task}
+      <span class="small">(${item.course} • ${item.due || "date TBD"})</span>
+      <button onclick="deleteTask(${index})">x</button></li>`
+    ).join("");
+}
+
+function deleteTask(index) {
+  let items = JSON.parse(localStorage.getItem("ns_tasks") || "[]");
+  items.splice(index, 1);
+  localStorage.setItem("ns_tasks", JSON.stringify(items));
+  renderTasks();
+}
+
+function saveOpps() {
+  localStorage.setItem("ns_opps", document.getElementById("opps").value);
+  document.getElementById("saved").textContent = " saved in this browser ♡";
+}
+
+function saveSyllabus() {
+  localStorage.setItem("ns_syllabus", document.getElementById("syllabus").value);
+  alert("Notes saved in this browser ♡");
+}
+
+document.getElementById("opps").value =
+  localStorage.getItem("ns_opps") || "";
+
+document.getElementById("syllabus").value =
+  localStorage.getItem("ns_syllabus") || "";
+
+renderTasks();
+</script>
+
+</body>
+</html>
+
